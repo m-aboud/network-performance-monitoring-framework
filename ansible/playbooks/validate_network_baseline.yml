@@ -1,0 +1,15 @@
+---
+- name: Validate network monitoring baseline
+  hosts: network_devices
+  gather_facts: false
+  tasks:
+    - name: Show device role baseline
+      ansible.builtin.debug:
+        msg: "Validate {{ inventory_hostname }} as {{ device_role }} for SNMP, syslog, NTP, and monitoring tags"
+
+    - name: Assert required variables exist
+      ansible.builtin.assert:
+        that:
+          - snmp_version is defined
+          - device_role in ['core', 'wan', 'firewall']
+        fail_msg: "Missing required monitoring baseline metadata"

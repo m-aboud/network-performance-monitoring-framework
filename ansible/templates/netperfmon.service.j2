@@ -1,0 +1,20 @@
+[Unit]
+Description=Network Performance Monitoring Exporter
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User={{ monitoring_user }}
+Group={{ monitoring_user }}
+WorkingDirectory={{ netperfmon_install_dir }}
+ExecStart={{ netperfmon_install_dir }}/.venv/bin/netperfmon export --events {{ netperfmon_install_dir }}/data/demo_events.json --port {{ netperfmon_metrics_port }}
+Restart=always
+RestartSec=10
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths={{ netperfmon_install_dir }}
+
+[Install]
+WantedBy=multi-user.target

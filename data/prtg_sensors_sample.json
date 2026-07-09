@@ -1,0 +1,8 @@
+{
+  "sensors": [
+    {"objid": 1001, "device": "core-rtr-01", "sensor": "Ping", "status": "Up", "lastvalue": "2 ms", "priority": "5"},
+    {"objid": 1002, "device": "wan-edge-02", "sensor": "SNMP Traffic Gi0/0/1", "status": "Warning", "lastvalue": "1.9 % loss", "priority": "4"},
+    {"objid": 1003, "device": "voice-gw-01", "sensor": "QoS Round Trip", "status": "Warning", "lastvalue": "MOS 3.8", "priority": "5"},
+    {"objid": 1004, "device": "edge-fw-01", "sensor": "Firewall Drops", "status": "Up", "lastvalue": "12/sec", "priority": "5"}
+  ]
+}

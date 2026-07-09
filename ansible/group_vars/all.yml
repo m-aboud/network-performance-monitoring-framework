@@ -1,0 +1,7 @@
+monitoring_user: netmon
+netperfmon_install_dir: /opt/netperfmon
+netperfmon_metrics_port: 9108
+prometheus_scrape_interval: 15s
+snmp_version: v3
+snmp_auth_protocol: SHA
+snmp_priv_protocol: AES

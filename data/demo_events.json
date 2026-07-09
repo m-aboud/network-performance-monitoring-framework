@@ -1,0 +1,119 @@
+[
+  {
+    "timestamp": "2026-07-08T09:01:00+03:00",
+    "site": "HQ",
+    "event_type": "bgp_state_change",
+    "device": "core-rtr-01",
+    "metric": "bgp_session_state",
+    "value": "idle",
+    "labels": {"peer": "10.10.255.2", "severity": "critical", "alert": "NetworkRoutingInstabilityDetected"}
+  },
+  {
+    "timestamp": "2026-07-08T09:07:00+03:00",
+    "site": "HQ",
+    "event_type": "bgp_state_change",
+    "device": "core-rtr-01",
+    "metric": "bgp_session_state",
+    "value": "established",
+    "labels": {"peer": "10.10.255.2", "severity": "critical", "alert": "NetworkRoutingInstabilityDetected"}
+  },
+  {
+    "timestamp": "2026-07-08T09:12:00+03:00",
+    "site": "HQ",
+    "event_type": "route_change",
+    "device": "core-rtr-01",
+    "metric": "route_changes",
+    "value": 1,
+    "labels": {"peer": "10.10.255.2", "prefix": "172.16.50.0/24", "severity": "critical", "alert": "NetworkRoutingInstabilityDetected"}
+  },
+  {
+    "timestamp": "2026-07-08T09:13:00+03:00",
+    "site": "HQ",
+    "event_type": "route_change",
+    "device": "core-rtr-01",
+    "metric": "route_changes",
+    "value": 1,
+    "labels": {"peer": "10.10.255.2", "prefix": "172.16.50.0/24", "severity": "critical", "alert": "NetworkRoutingInstabilityDetected"}
+  },
+  {
+    "timestamp": "2026-07-08T10:20:00+03:00",
+    "site": "Branch-01",
+    "event_type": "voip_degradation",
+    "device": "voice-gw-01",
+    "metric": "mos",
+    "value": 3.84,
+    "labels": {"latency_ms": "165", "jitter_ms": "31", "packet_loss": "1.6", "severity": "warning", "alert": "VoipQualityBelowSlo"}
+  },
+  {
+    "timestamp": "2026-07-08T10:21:00+03:00",
+    "site": "Branch-01",
+    "event_type": "voip_degradation",
+    "device": "voice-gw-01",
+    "metric": "mos",
+    "value": 3.83,
+    "labels": {"latency_ms": "166", "jitter_ms": "32", "packet_loss": "1.7", "severity": "warning", "alert": "VoipQualityBelowSlo"}
+  },
+  {
+    "timestamp": "2026-07-08T10:22:00+03:00",
+    "site": "Branch-01",
+    "event_type": "voip_degradation",
+    "device": "voice-gw-01",
+    "metric": "mos",
+    "value": 3.82,
+    "labels": {"latency_ms": "168", "jitter_ms": "35", "packet_loss": "1.8", "severity": "warning", "alert": "VoipQualityBelowSlo"}
+  },
+  {
+    "timestamp": "2026-07-08T11:00:00+03:00",
+    "site": "Global",
+    "event_type": "policy_violation",
+    "device": "edge-fw-01",
+    "metric": "policy_violation_count",
+    "value": 12,
+    "labels": {"policy": "risky-mgmt-access", "severity": "critical", "alert": "FirewallPolicyViolationSpike"}
+  },
+  {
+    "timestamp": "2026-07-08T11:02:00+03:00",
+    "site": "Global",
+    "event_type": "policy_violation",
+    "device": "edge-fw-01",
+    "metric": "policy_violation_count",
+    "value": 13,
+    "labels": {"policy": "risky-mgmt-access", "severity": "critical", "alert": "FirewallPolicyViolationSpike"}
+  },
+  {
+    "timestamp": "2026-07-08T11:03:00+03:00",
+    "site": "Global",
+    "event_type": "policy_violation",
+    "device": "edge-fw-01",
+    "metric": "policy_violation_count",
+    "value": 14,
+    "labels": {"policy": "risky-mgmt-access", "severity": "critical", "alert": "FirewallPolicyViolationSpike"}
+  },
+  {
+    "timestamp": "2026-07-08T12:10:00+03:00",
+    "site": "HQ",
+    "event_type": "alert",
+    "device": "wan-edge-02",
+    "metric": "packet_loss_percent",
+    "value": 1.9,
+    "labels": {"interface": "Gi0/0/1", "severity": "warning", "alert": "PacketLossBudgetBurnHigh"}
+  },
+  {
+    "timestamp": "2026-07-08T12:11:00+03:00",
+    "site": "HQ",
+    "event_type": "alert",
+    "device": "wan-edge-02",
+    "metric": "packet_loss_percent",
+    "value": 2.1,
+    "labels": {"interface": "Gi0/0/1", "severity": "warning", "alert": "PacketLossBudgetBurnHigh"}
+  },
+  {
+    "timestamp": "2026-07-08T12:12:00+03:00",
+    "site": "HQ",
+    "event_type": "alert",
+    "device": "wan-edge-02",
+    "metric": "packet_loss_percent",
+    "value": 2.2,
+    "labels": {"interface": "Gi0/0/1", "severity": "warning", "alert": "PacketLossBudgetBurnHigh"}
+  }
+]

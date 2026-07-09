@@ -1,0 +1,10 @@
+[
+  {"id": "fw-001", "src_ip": "10.20.10.15", "dst_ip": "10.30.50.10", "dst_port": 443, "protocol": "tcp", "action": "allow"},
+  {"id": "fw-002", "src_ip": "10.20.10.16", "dst_ip": "10.30.50.11", "dst_port": 443, "protocol": "tcp", "action": "allow"},
+  {"id": "fw-003", "src_ip": "10.99.1.10", "dst_ip": "10.30.60.10", "dst_port": 3389, "protocol": "tcp", "action": "allow"},
+  {"id": "fw-004", "src_ip": "10.99.1.10", "dst_ip": "10.30.60.11", "dst_port": 22, "protocol": "tcp", "action": "allow"},
+  {"id": "fw-005", "src_ip": "172.16.70.25", "dst_ip": "10.30.70.10", "dst_port": 1433, "protocol": "tcp", "action": "deny"},
+  {"id": "fw-006", "src_ip": "10.40.10.10", "dst_ip": "10.30.70.10", "dst_port": 1433, "protocol": "tcp", "action": "allow"},
+  {"id": "fw-007", "src_ip": "10.20.10.20", "dst_ip": "10.30.50.20", "dst_port": 443, "protocol": "tcp", "action": "allow"},
+  {"id": "fw-008", "src_ip": "192.168.100.50", "dst_ip": "10.30.70.10", "dst_port": 445, "protocol": "tcp", "action": "allow"}
+]

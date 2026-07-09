@@ -1,0 +1,60 @@
+groups:
+  - name: network-slo-alerts
+    rules:
+      - alert: NetworkRoutingInstabilityDetected
+        expr: network_route_flaps_total >= 3
+        for: 5m
+        labels:
+          severity: critical
+          service: network
+          slo: routing-stability
+        annotations:
+          summary: "Routing instability detected at {{ $labels.site }} on {{ $labels.device }}"
+          description: "Peer {{ $labels.peer }} is flapping. Check BGP state, carrier circuit health, route policy changes, and interface errors."
+          runbook_url: "docs/runbook-routing.md"
+
+      - alert: VoipQualityBelowSlo
+        expr: network_voip_mos < 4.10
+        for: 10m
+        labels:
+          severity: warning
+          service: voice
+          slo: voip-quality
+        annotations:
+          summary: "VoIP MOS below SLO at {{ $labels.site }}"
+          description: "Estimated MOS is {{ $value }}. Check latency, jitter, packet loss, WAN QoS marking, and voice gateway health."
+          runbook_url: "docs/runbook-voip.md"
+
+      - alert: FirewallPolicyViolationSpike
+        expr: network_firewall_policy_compliance_percent < 99.5
+        for: 5m
+        labels:
+          severity: critical
+          service: security
+          slo: firewall-compliance
+        annotations:
+          summary: "Firewall policy compliance below SLO"
+          description: "Compliance is {{ $value }}%. Investigate risky allow actions, shadow rules, and direct management access."
+          runbook_url: "docs/firewall-policy-controls.md"
+
+      - alert: PacketLossBudgetBurnHigh
+        expr: network_packet_loss_percent > 0.5
+        for: 5m
+        labels:
+          severity: warning
+          service: network
+          slo: packet-loss
+        annotations:
+          summary: "Packet loss is burning error budget on {{ $labels.site }}"
+          description: "Packet loss is {{ $value }}%. Check WAN interface drops, carrier incidents, congestion, and QoS queues."
+
+      - alert: DuplicateAlertNoiseTooHigh
+        expr: network_alert_noise_reduction_percent < 30
+        for: 30m
+        labels:
+          severity: info
+          service: observability
+          slo: alert-quality
+        annotations:
+          summary: "Alert deduplication is not reducing enough monitoring noise"
+          description: "Only {{ $value }}% reduction. Review alert labels, fingerprints, grouping, and maintenance suppressions."

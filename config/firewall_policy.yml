@@ -1,0 +1,29 @@
+default_action: deny
+rules:
+  - name: allow-user-https-to-apps
+    src: 10.20.0.0/16
+    dst: 10.30.50.0/24
+    port: 443
+    protocol: tcp
+    action: allow
+
+  - name: allow-db-from-app-tier
+    src: 10.40.0.0/16
+    dst: 10.30.70.0/24
+    port: 1433
+    protocol: tcp
+    action: allow
+
+  - name: deny-direct-management-from-untrusted
+    src: any
+    dst: 10.30.60.0/24
+    port: 22-3389
+    protocol: tcp
+    action: deny
+
+  - name: deny-smb-from-user-vlan
+    src: 192.168.100.0/24
+    dst: 10.30.70.0/24
+    port: 445
+    protocol: tcp
+    action: deny

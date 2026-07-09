@@ -1,0 +1,47 @@
+---
+- name: Deploy netperfmon exporter
+  hosts: monitoring_exporters
+  become: true
+  tasks:
+    - name: Create monitoring user
+      ansible.builtin.user:
+        name: "{{ monitoring_user }}"
+        system: true
+        shell: /usr/sbin/nologin
+
+    - name: Create application directory
+      ansible.builtin.file:
+        path: "{{ netperfmon_install_dir }}"
+        state: directory
+        owner: "{{ monitoring_user }}"
+        group: "{{ monitoring_user }}"
+        mode: "0750"
+
+    - name: Install Python dependencies
+      ansible.builtin.pip:
+        requirements: "{{ netperfmon_install_dir }}/requirements.txt"
+        virtualenv: "{{ netperfmon_install_dir }}/.venv"
+        virtualenv_command: python3 -m venv
+
+    - name: Install systemd unit
+      ansible.builtin.template:
+        src: ../templates/netperfmon.service.j2
+        dest: /etc/systemd/system/netperfmon.service
+        owner: root
+        group: root
+        mode: "0644"
+      notify: Restart netperfmon
+
+    - name: Enable and start exporter
+      ansible.builtin.systemd:
+        name: netperfmon
+        enabled: true
+        state: started
+        daemon_reload: true
+
+  handlers:
+    - name: Restart netperfmon
+      ansible.builtin.systemd:
+        name: netperfmon
+        state: restarted
+        daemon_reload: true
